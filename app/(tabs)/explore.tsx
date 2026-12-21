@@ -158,12 +158,12 @@ export default function ExploreScreen() {
                       ? "Nenhum local encontrado."
                       : "Nenhum local cadastrado ainda."}
             </Text>
-          ) : null
+          ) : undefined
         }
         ListFooterComponent={
           isLoading || isFetchingNextPage ? (
             <ActivityIndicator style={styles.footerLoading} color={colors.textPrimary} />
-          ) : null
+          ) : undefined
         }
       />
     </Screen>

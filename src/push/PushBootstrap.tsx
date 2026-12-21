@@ -8,7 +8,7 @@ import { useAuthStore } from "../stores/authStore";
 import { resolveNotificationRoute } from "../lib/notificationTarget";
 import type { NotificationType } from "../types/entities";
 import { ensureAndroidChannel, isPushSupported } from "./permission";
-import { registerDeviceIfPermitted } from "./registerDevice";
+import { onDevicePushTokenChanged, registerDeviceIfPermitted } from "./registerDevice";
 
 // `data` do push (docs/API.md, "What the phone receives"): só ids e rótulos, nada sensível.
 interface PushData {
@@ -25,7 +25,8 @@ let suppressForeground = false;
 if (isPushSupported()) {
   Notifications.setNotificationHandler({
     handleNotification: async () => ({
-      shouldShowAlert: !suppressForeground,
+      shouldShowBanner: !suppressForeground,
+      shouldShowList: !suppressForeground,
       shouldPlaySound: false,
       shouldSetBadge: false,
     }),
@@ -48,7 +49,7 @@ export function PushBootstrap() {
   useEffect(() => {
     if (!isPushSupported()) return;
     void ensureAndroidChannel();
-    const subscription = Notifications.addPushTokenListener(() => void registerDeviceIfPermitted({ force: true }));
+    const subscription = Notifications.addPushTokenListener((token) => onDevicePushTokenChanged(token.data));
     return () => subscription.remove();
   }, []);
 

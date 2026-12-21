@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { type ComponentRef, useCallback, useEffect, useRef, useState } from "react";
 import { Keyboard, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -36,8 +36,8 @@ export default function HomeScreen() {
   // Sugestões instantâneas (dropdown). O dropdown é irmão do hero/ScrollView, posicionado em
   // absoluto abaixo do campo: no Android, um filho que extrapola os limites do pai não recebe
   // toque, então não dá pra deixá-lo dentro do hero.
-  const rootRef = useRef<View>(null);
-  const searchRef = useRef<View>(null);
+  const rootRef = useRef<ComponentRef<typeof View>>(null);
+  const searchRef = useRef<ComponentRef<typeof View>>(null);
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [dropdownTop, setDropdownTop] = useState(0);
   const [rootWindowY, setRootWindowY] = useState(0);

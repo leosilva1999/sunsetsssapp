@@ -197,7 +197,7 @@ export default function CityScreen() {
             if (locations.hasNextPage && !locations.isFetchingNextPage) void locations.fetchNextPage();
           }}
           ListHeaderComponent={header}
-          ListEmptyComponent={locations.isLoading ? null : emptyText}
+          ListEmptyComponent={locations.isLoading ? undefined : emptyText}
           ListFooterComponent={footer}
         />
       ) : (
@@ -214,7 +214,7 @@ export default function CityScreen() {
             if (photos.hasNextPage && !photos.isFetchingNextPage) void photos.fetchNextPage();
           }}
           ListHeaderComponent={header}
-          ListEmptyComponent={photos.isLoading ? null : emptyText}
+          ListEmptyComponent={photos.isLoading ? undefined : emptyText}
           ListFooterComponent={footer}
         />
       )}

@@ -71,7 +71,7 @@ export function CitiesExplorer({ onModeChange }: CitiesExplorerProps) {
                   ? "Nenhuma cidade encontrada."
                   : "Nenhuma cidade com locais ainda."}
             </Text>
-          ) : null
+          ) : undefined
         }
         ListFooterComponent={
           <View style={styles.footer}>

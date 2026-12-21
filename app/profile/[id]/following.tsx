@@ -39,12 +39,12 @@ export default function FollowingScreen() {
                   ? "Não foi possível carregar quem este usuário segue agora."
                   : "Ainda não segue ninguém."}
             </Text>
-          ) : null
+          ) : undefined
         }
         ListFooterComponent={
           isLoading || isFetchingNextPage ? (
             <ActivityIndicator style={styles.footerLoading} color={colors.textPrimary} />
-          ) : null
+          ) : undefined
         }
       />
     </Screen>

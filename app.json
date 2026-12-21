@@ -7,7 +7,6 @@
     "icon": "./assets/images/brand-icon.png",
     "scheme": "sunsetsss",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.sunsetsss.app"
@@ -56,6 +55,14 @@
         "expo-location",
         {
           "locationWhenInUsePermission": "Usamos sua localização para mostrar locais perto de você e preencher as coordenadas ao cadastrar um local novo."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraProguardRules": "# Room (usado pelo WorkManager do react-native-maps) acha a classe gerada pelo nome: o R8 não pode renomear.\n-keep class * extends androidx.room.RoomDatabase { *; }\n-keep class androidx.work.impl.WorkDatabase { *; }\n-keep class androidx.work.impl.WorkDatabase_Impl { *; }"
+          }
         }
       ]
     ],

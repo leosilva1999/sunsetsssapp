@@ -142,12 +142,12 @@ function ReportsQueue() {
                   ? "Não foi possível carregar as denúncias agora."
                   : "Nenhuma denúncia por aqui."}
             </Text>
-          ) : null
+          ) : undefined
         }
         ListFooterComponent={
           isLoading || isFetchingNextPage ? (
             <ActivityIndicator style={styles.footerLoading} color={colors.textPrimary} />
-          ) : null
+          ) : undefined
         }
       />
     </Screen>

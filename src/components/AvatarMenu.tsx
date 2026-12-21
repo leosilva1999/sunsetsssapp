@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { type ComponentRef, useRef, useState } from "react";
 import { ActivityIndicator, Image, Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
@@ -19,7 +19,7 @@ interface AvatarMenuProps {
 // ancorado na posição medida do avatar em vez de fixo no canto.
 export function AvatarMenu({ avatarUrl, isUploading, onTakePhoto, onPickFromLibrary }: AvatarMenuProps) {
   const { colors, fonts } = useTheme();
-  const avatarRef = useRef<View>(null);
+  const avatarRef = useRef<ComponentRef<typeof View>>(null);
   const [anchor, setAnchor] = useState<{ top: number; left: number } | null>(null);
 
   const open = () => {

@@ -100,12 +100,12 @@ export default function PhotosFeedScreen() {
                 </Pressable>
               ) : null}
             </View>
-          ) : null
+          ) : undefined
         }
         ListFooterComponent={
           isLoading || isFetchingNextPage ? (
             <ActivityIndicator style={styles.footerLoading} color={colors.textPrimary} />
-          ) : null
+          ) : undefined
         }
       />
     </Screen>

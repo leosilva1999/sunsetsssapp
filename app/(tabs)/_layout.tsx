@@ -23,26 +23,26 @@ export default function TabsLayout() {
     >
       <Tabs.Screen
         name="index"
-        options={{ title: "Início", tabBarIcon: ({ color, size }) => <Ionicons name="home" color={color} size={size} /> }}
+        options={{ title: "Início", tabBarIcon: ({ color, size }) => <Ionicons name="home" color={color as string} size={size} /> }}
       />
       <Tabs.Screen
         name="explore"
         options={{
           title: "Explorar",
-          tabBarIcon: ({ color, size }) => <Ionicons name="compass" color={color} size={size} />,
+          tabBarIcon: ({ color, size }) => <Ionicons name="compass" color={color as string} size={size} />,
         }}
       />
       <Tabs.Screen
         name="photos"
-        options={{ title: "Fotos", tabBarIcon: ({ color, size }) => <Ionicons name="images" color={color} size={size} /> }}
+        options={{ title: "Fotos", tabBarIcon: ({ color, size }) => <Ionicons name="images" color={color as string} size={size} /> }}
       />
       <Tabs.Screen
         name="ranking"
-        options={{ title: "Ranking", tabBarIcon: ({ color, size }) => <Ionicons name="trophy" color={color} size={size} /> }}
+        options={{ title: "Ranking", tabBarIcon: ({ color, size }) => <Ionicons name="trophy" color={color as string} size={size} /> }}
       />
       <Tabs.Screen
         name="profile"
-        options={{ title: "Perfil", tabBarIcon: ({ color, size }) => <Ionicons name="person" color={color} size={size} /> }}
+        options={{ title: "Perfil", tabBarIcon: ({ color, size }) => <Ionicons name="person" color={color as string} size={size} /> }}
       />
     </Tabs>
   );

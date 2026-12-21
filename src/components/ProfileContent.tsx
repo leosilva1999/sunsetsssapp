@@ -203,12 +203,12 @@ export function ProfileContent({ userId }: ProfileContentProps) {
             <Text style={[styles.emptyText, { color: colors.textSecondary, fontFamily: fonts.body }]}>
               Nenhuma foto publicada ainda.
             </Text>
-          ) : null
+          ) : undefined
         }
         ListFooterComponent={
           photos.isLoading || photos.isFetchingNextPage ? (
             <ActivityIndicator style={styles.footerLoading} color={colors.textPrimary} />
-          ) : null
+          ) : undefined
         }
       />
       <ReportModal

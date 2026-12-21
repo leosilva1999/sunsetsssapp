@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { type ComponentRef, useRef, useState } from "react";
 import { Alert, Image, Modal, Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
@@ -14,7 +14,7 @@ export function AccountMenu() {
   const { colors, fonts } = useTheme();
   const user = useAuthStore((s) => s.user);
   const { width: windowWidth } = useWindowDimensions();
-  const avatarRef = useRef<View>(null);
+  const avatarRef = useRef<ComponentRef<typeof View>>(null);
   // Posição do menu = posição medida do avatar (colado embaixo, alinhado à direita). Antes era um
   // `top` fixo (insets.top + 54) — dentro do Modal, que na Android não conta a barra de status,
   // o inset era somado duas vezes e o menu abria ~1cm abaixo do avatar.

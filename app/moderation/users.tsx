@@ -105,12 +105,12 @@ function UsersAdmin() {
                     ? "Nenhum usuário encontrado."
                     : "Digite um nome ou e-mail pra buscar."}
             </Text>
-          ) : null
+          ) : undefined
         }
         ListFooterComponent={
           isLoading || isFetchingNextPage ? (
             <ActivityIndicator style={styles.footerLoading} color={colors.textPrimary} />
-          ) : null
+          ) : undefined
         }
       />
     </Screen>

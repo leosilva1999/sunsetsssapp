@@ -68,12 +68,12 @@ export default function NotificationsScreen() {
                   ? "Não foi possível carregar suas notificações agora."
                   : "Nenhuma notificação ainda."}
             </Text>
-          ) : null
+          ) : undefined
         }
         ListFooterComponent={
           isLoading || isFetchingNextPage ? (
             <ActivityIndicator style={styles.footerLoading} color={colors.textPrimary} />
-          ) : null
+          ) : undefined
         }
       />
     </Screen>

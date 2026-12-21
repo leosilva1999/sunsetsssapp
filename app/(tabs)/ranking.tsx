@@ -79,8 +79,8 @@ export default function RankingScreen() {
             ? `Nenhum local avaliado em ${state} neste período.`
             : "Nenhuma avaliação neste período ainda."}
     </Text>
-  ) : null;
-  const footer = active.isLoading ? <ActivityIndicator style={styles.footerLoading} color={colors.textPrimary} /> : null;
+  ) : undefined;
+  const footer = active.isLoading ? <ActivityIndicator style={styles.footerLoading} color={colors.textPrimary} /> : undefined;
 
   return (
     <Screen edges={["top"]}>
