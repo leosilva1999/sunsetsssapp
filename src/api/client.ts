@@ -1,5 +1,6 @@
 import { API_BASE_URL, API_PREFIX } from "../lib/env";
 import { rewriteDevStorageUrls } from "../lib/devStorageUrls";
+import { captureApiFailure } from "../lib/monitoring";
 import { useAuthStore } from "../stores/authStore";
 import type { AuthUser, LegalAcceptance } from "../types/entities";
 
@@ -145,5 +146,6 @@ export async function apiFetch<T>(path: string, options: RequestOptions = {}): P
     }
   }
 
+  if (res.status >= 500) captureApiFailure(method, path, res.status);
   throw new ApiError(res.status, extractErrorMessage(payload, res.statusText), payload);
 }

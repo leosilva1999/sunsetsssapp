@@ -18,3 +18,7 @@ export const API_PREFIX = "/api/v1";
 // ID token (audience). Não é segredo. Necessário pro login com Google (build nativo).
 export const GOOGLE_WEB_CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ?? null;
 
+
+// DSN do GlitchTip (monitoramento de erros). Sem ele, o monitoramento fica desligado. Não é segredo
+// de acesso (só permite ENVIAR eventos ao projeto), mas fica no ambiente do build, não no código.
+export const GLITCHTIP_DSN = process.env.EXPO_PUBLIC_GLITCHTIP_DSN ?? null;

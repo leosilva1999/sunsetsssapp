@@ -5,8 +5,10 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import { Stack } from "expo-router";
+import { Stack, type ErrorBoundaryProps } from "expo-router";
 
+import { AppErrorFallback } from "@/src/components/AppErrorFallback";
+import { initMonitoring, wrapWithMonitoring } from "@/src/lib/monitoring";
 import { fontsToLoad } from "@/src/theme/typography";
 import { useTheme } from "@/src/theme/useTheme";
 import { queryClient } from "@/src/lib/queryClient";
@@ -18,8 +20,13 @@ import { PushBootstrap } from "@/src/push/PushBootstrap";
 import { PushPrePrompt } from "@/src/push/PushPrePrompt";
 
 void SplashScreen.preventAutoHideAsync();
+initMonitoring();
 
-export default function RootLayout() {
+export function ErrorBoundary(props: ErrorBoundaryProps) {
+  return <AppErrorFallback {...props} />;
+}
+
+function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(fontsToLoad);
   const [hydrated, setHydrated] = useState(false);
   const hydrate = useAuthStore((s) => s.hydrate);
@@ -60,6 +67,8 @@ export default function RootLayout() {
     </GestureHandlerRootView>
   );
 }
+
+export default wrapWithMonitoring(RootLayout);
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
